@@ -74,11 +74,6 @@ fun SpatialAudioScreen(
     val error by viewModel.error.collectAsState()
     val exportSuccessMessage by viewModel.exportSuccessMessage.collectAsState()
 
-    // Ensure demo synthesizer is compiled on load
-    LaunchedEffect(Unit) {
-        viewModel.ensureDemoReady(context)
-    }
-
     // Launchers for importing file
     val filePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -169,7 +164,7 @@ fun SpatialAudioScreen(
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
-                            text = audioName,
+                            text = if (selectedAudioUri == null) "No Audio Loaded" else audioName,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = ElegantDarkText,
@@ -177,7 +172,7 @@ fun SpatialAudioScreen(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = if (selectedAudioUri == null) "Synthesizer • 12s" else "External • HQ WAV • ${(audioDurationMs/1000)}s",
+                            text = if (selectedAudioUri == null) "Import an audio file to start" else "External • HQ WAV • ${(audioDurationMs/1000)}s",
                             fontSize = 11.sp,
                             color = ElegantDarkTextMuted
                         )

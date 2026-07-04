@@ -34,10 +34,10 @@ class MainViewModel : ViewModel() {
     private val _selectedAudioUri = MutableStateFlow<Uri?>(null)
     val selectedAudioUri = _selectedAudioUri.asStateFlow()
 
-    private val _audioName = MutableStateFlow("Default Synthesizer")
+    private val _audioName = MutableStateFlow("No Audio Selected")
     val audioName = _audioName.asStateFlow()
 
-    private val _audioDurationMs = MutableStateFlow(12000)
+    private val _audioDurationMs = MutableStateFlow(0)
     val audioDurationMs = _audioDurationMs.asStateFlow()
 
     private val _currentPlaybackPos = MutableStateFlow(0)
@@ -65,7 +65,7 @@ class MainViewModel : ViewModel() {
     private val _selectedPreset = MutableStateFlow(AudioPreset.CINEMA_HALL)
     val selectedPreset = _selectedPreset.asStateFlow()
 
-    private val _isProcessedUpToDate = MutableStateFlow(false)
+    private val _isProcessedUpToDate = MutableStateFlow(true)
     val isProcessedUpToDate = _isProcessedUpToDate.asStateFlow()
 
     private val _error = MutableStateFlow<String?>(null)
@@ -78,39 +78,6 @@ class MainViewModel : ViewModel() {
     private var mediaPlayer: MediaPlayer? = null
     private var playbackJob: Job? = null
     private var processedFile: File? = null
-    private var demoFile: File? = null
-
-    init {
-        // Prepare procedural track on launch so there is always a default track ready
-        // without blocking main thread
-        viewModelScope.launch {
-            _isProcessing.value = true
-            _processingProgress.value = 0.1f
-        }
-    }
-
-    fun ensureDemoReady(context: Context) {
-        if (demoFile != null && demoFile!!.exists() && _isProcessedUpToDate.value) return
-        
-        viewModelScope.launch {
-            _isProcessing.value = true
-            _processingProgress.value = 0.2f
-            try {
-                withContext(Dispatchers.IO) {
-                    val dFile = File(context.cacheDir, "demo_synth_track.wav")
-                    ProceduralGenerator.generateDemoTrack(dFile)
-                    demoFile = dFile
-                    
-                    // Automatically compile version
-                    processCurrentSelection(context)
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "Failed to create synth track", e)
-                _error.value = "Failed to initialize synthesizer."
-                _isProcessing.value = false
-            }
-        }
-    }
 
     fun setRoomSize(value: Float) {
         _roomSize.value = value
@@ -167,15 +134,13 @@ class MainViewModel : ViewModel() {
         }
     }
 
-    fun selectDemoTrack(context: Context) {
-        stopPlayback()
-        _selectedAudioUri.value = null
-        _audioName.value = "Default Synthesizer"
-        _isProcessedUpToDate.value = false
-        ensureDemoReady(context)
-    }
-
     fun processCurrentSelection(context: Context) {
+        val inputUri = _selectedAudioUri.value
+        if (inputUri == null) {
+            _error.value = "Please import an audio file first."
+            return
+        }
+
         stopPlayback()
         _isProcessing.value = true
         _processingProgress.value = 0f
@@ -184,13 +149,6 @@ class MainViewModel : ViewModel() {
         
         viewModelScope.launch {
             try {
-                val inputUri = _selectedAudioUri.value ?: Uri.fromFile(demoFile ?: withContext(Dispatchers.IO) {
-                    val dFile = File(context.cacheDir, "demo_synth_track.wav")
-                    ProceduralGenerator.generateDemoTrack(dFile)
-                    demoFile = dFile
-                    dFile
-                })
-                
                 val output = withContext(Dispatchers.IO) {
                     val pFile = File(context.cacheDir, "processed_3d_sound.wav")
                     AudioProcessor.processAudio(
