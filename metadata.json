@@ -1,0 +1,6 @@
+{
+  "name": "GAudio",
+  "description": "Premium real-time sound processor and acoustic tuning tool featuring custom room simulations, diffusion filtering, and high-quality MP3 export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

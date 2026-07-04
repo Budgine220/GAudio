@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Neon Glow Layer 1: Broad Diffuse Glow -->
+    <path
+        android:pathData="M 10,25 L 12,25 L 30,68 L 44,34 L 56,68 L 70,15 L 83,69 L 88,50 L 94,69 L 98,25"
+        android:strokeColor="#1F00FF66"
+        android:strokeWidth="12"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Neon Glow Layer 2: Medium Glow -->
+    <path
+        android:pathData="M 10,25 L 12,25 L 30,68 L 44,34 L 56,68 L 70,15 L 83,69 L 88,50 L 94,69 L 98,25"
+        android:strokeColor="#4D00FF66"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Neon Glow Layer 3: Main Vibrant Line -->
+    <path
+        android:pathData="M 10,25 L 12,25 L 30,68 L 44,34 L 56,68 L 70,15 L 83,69 L 88,50 L 94,69 L 98,25"
+        android:strokeColor="#00FF66"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Neon Glow Layer 4: Intense Bright Core -->
+    <path
+        android:pathData="M 10,25 L 12,25 L 30,68 L 44,34 L 56,68 L 70,15 L 83,69 L 88,50 L 94,69 L 98,25"
+        android:strokeColor="#E0FFFFFF"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
